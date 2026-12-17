@@ -1,188 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parth Sharma – Software Engineering Student</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#000;--ink:#fff;--mut:#8c8c8c;--ln:#2a2a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="light"]{--bg:#fff;--ink:#000;--mut:#6b6b6b;--ln:#d8d8d8}
-*,*::before,*::after{box-sizing:inherit}
-html,body{height:100%;margin:0;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.1rem;line-height:1.5;transition:background .5s,color .5s}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-#cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100;opacity:0;transition:width .3s,height .3s,margin .3s}
-#cur.big{width:84px;height:84px;margin:-42px}
-html.nocur,html.nocur *{cursor:none!important}
-@media (hover:none){#cur{display:none}}
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;color:#fff;mix-blend-mode:difference}
-header nav{display:flex;gap:1.4rem}
-header button,header a{transition:opacity .2s}
-header button:hover,header a:hover{opacity:.55}
-.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
-.hero{position:fixed;inset:0;padding:4.5rem 1.5rem 1.5rem;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--mut) 1.2px,transparent 1.6px);background-size:30px 30px;-webkit-mask:radial-gradient(circle 280px at var(--mx,50%) var(--my,40%),#000,transparent);mask:radial-gradient(circle 280px at var(--mx,50%) var(--my,40%),#000,transparent);pointer-events:none}
-.hero>*{position:relative;max-width:80rem;width:100%;margin-inline:auto}
-h1{margin:0;font-weight:300;font-size:clamp(2.4rem,min(11vw,17vh),10rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
-.ln{display:inline-block;margin-right:.28em;clip-path:inset(-.1em -1em -.05em -1em);white-space:nowrap}
-.nm{display:inline-block;font-variation-settings:"wght" 300,"wdth" 75}
-.js .nm{transform:translateY(112%);animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*60ms + 200ms)}
-@keyframes rise{to{transform:none}}
-.sub{margin:.3rem 0 .6rem;max-width:30rem;font-size:1.05rem;line-height:1.35;color:var(--mut)}
-.tick{border-block:1px solid var(--ln);overflow:hidden;white-space:nowrap;padding:.7rem 0;margin-bottom:1.2rem;max-width:none}
-.tick div{display:inline-block}
-.tick span{padding:0 1.5rem;color:var(--mut)}
-.tick span::after{content:"/";padding-left:3rem;color:var(--ln)}
-.nav3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ln)}
-.b3{position:relative;isolation:isolate;overflow:hidden;padding:.8rem 1rem 1rem;display:flex;flex-direction:column;gap:.5rem;transition:color .35s}
-.b3+.b3{border-left:1px solid var(--ln)}
-.b3::before,.ff::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.b3:hover,.b3:focus-visible{color:var(--bg)}
-.b3:hover::before,.b3:focus-visible::before,.ff:hover::before{transform:scaleY(1)}
-.b3 .mono{color:var(--mut);display:flex;justify-content:space-between;transition:color .35s}
-.b3:hover .mono{color:var(--bg)}
-.b3 b{font-size:clamp(1rem,3vw,1.7rem);font-weight:600;letter-spacing:-.03em;line-height:1}
-.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:.4rem 0 1rem}
-.gm{display:flex;flex-direction:column;align-items:center;gap:.8rem;width:min(30vh,13rem)}
-.st{margin:0;color:var(--mut);min-height:1.2em}
-.ttt{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
-.c{aspect-ratio:1;display:grid;place-items:center;padding:0;color:var(--ink);border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);transition:background .25s,color .25s}
-.c:nth-child(3n){border-right:0}.c:nth-child(n+7){border-bottom:0}
-.c:hover:not(.w){background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.c.w{background:var(--ink);color:var(--bg)}
-.c svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.c svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .45s ease forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-.row2{width:100%;display:flex;justify-content:space-between;color:var(--mut)}
-.nw{padding:0;border-bottom:1px solid var(--mut);color:var(--mut);transition:color .2s}
-.nw:hover{color:var(--ink)}
-.view{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;padding:5rem 1.5rem 1.5rem;display:flex;flex-direction:column;justify-content:center;clip-path:circle(0px at var(--cx,50%) var(--cy,50%));visibility:hidden;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s}
-.view.open{clip-path:circle(150vmax at var(--cx,50%) var(--cy,50%));visibility:visible;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s}
-.view>*{max-width:70rem;width:100%;margin-inline:auto;opacity:0;transform:translateY(26px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1)}
-.view.open>*{opacity:1;transform:none;transition-delay:calc(.3s + var(--k)*.08s)}
-.back{margin-bottom:auto!important;margin-inline:auto;color:var(--mut);width:100%;display:block;padding:0}
-.back:hover{color:var(--ink)}
-h2{margin:0 0 1.5rem;font-size:clamp(2.4rem,min(12vw,17vh),8rem);line-height:.9;letter-spacing:-.045em;font-weight:700}
-.lead{font-size:clamp(1.2rem,min(3.6vw,3.2vh),2.2rem);line-height:1.25;letter-spacing:-.02em;font-weight:500;margin:0 0 1.5rem;max-width:50rem}
-.pills{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.2rem}
-.ff,.tag{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--ln);padding:.7rem 1.2rem;border-radius:999px;transition:color .3s;display:inline-block}
-.ff:hover{color:var(--bg)}
-.tag{color:var(--mut)}
-.fact{min-height:2.6em;color:var(--mut);margin:.5rem 0 0}
-.card{border:1px solid var(--ln);padding:clamp(1.2rem,4vh,2.5rem);margin-bottom:1rem}
-.card b{display:block;font-size:clamp(1.8rem,min(7vw,8vh),4.5rem);letter-spacing:-.04em;line-height:1;margin-bottom:1.5rem}
-.build{height:2px;background:var(--ln);overflow:hidden}
-.build i{display:block;height:100%;width:30%;background:var(--ink);animation:bar 2.2s ease-in-out infinite}
-@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
-.mail{display:inline-block;font-weight:700;font-size:clamp(1.3rem,min(6.2vw,9vh),5rem);letter-spacing:-.04em;line-height:1.05;word-break:break-word;transition:translate .3s ease-out;margin-bottom:1.5rem;width:max-content;max-width:100%}
-.dis{opacity:.5;cursor:default}
-@media (max-width:700px){.tm{display:none}header nav{gap:1rem}.b3{padding:.9rem .8rem 1rem}.sub{font-size:1.05rem}}
-@media (max-height:640px){.tick{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#cur{display:none}.c svg *{stroke-dashoffset:0!important}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parth Sharma — Inside the Build</title>
+<meta name="description" content="Explore Parth Sharma’s software engineering portfolio through a scrollable gaming PC, from the CPU to ClipForge Desktop.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="cur" aria-hidden="true"></div>
-<header class="mono">
-  <button class="logo" data-close aria-label="Home">PS</button>
-  <span class="tm" aria-hidden="true">Guelph, ON &nbsp;<span id="tm"></span></span>
-  <nav aria-label="Main"><button data-open="projects">Projects</button><button data-open="about">About</button><button data-open="contact">Contact</button><button id="inv" aria-label="Invert colours (press I)">Invert</button></nav>
-</header>
-
-<main class="hero" id="hero">
-  <h1 aria-label="Parth Sharma"><span class="ln" data-t="Parth" aria-hidden="true">Parth</span><span class="ln" data-t="Sharma" aria-hidden="true">Sharma</span></h1>
-  <p class="sub">A first year Software Engineering student at the University of Guelph.</p>
-  <div class="stage" id="stage"><div class="gm"><p class="mono st" id="st" aria-live="polite"></p><div class="ttt" role="group" aria-label="Tic-tac-toe, you play X"><button class="c" type="button"></button><button class="c" type="button"></button><button class="c" type="button"></button><button class="c" type="button"></button><button class="c" type="button"></button><button class="c" type="button"></button><button class="c" type="button"></button><button class="c" type="button"></button><button class="c" type="button"></button></div><div class="mono row2"><span id="sco">You 0 / Site 0</span><button class="nw" id="nw" type="button">New game</button></div></div></div>
-  <nav class="nav3" aria-label="Sections">
-    <button class="b3" data-open="projects"><span class="mono"><span>01</span><span>→</span></span><b>Projects</b></button>
-    <button class="b3" data-open="about"><span class="mono"><span>02</span><span>→</span></span><b>About</b></button>
-    <button class="b3" data-open="contact"><span class="mono"><span>03</span><span>→</span></span><b>Contact</b></button>
-  </nav>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.1.8-.26.8-.57v-2.19c-3.28.71-3.97-1.39-3.97-1.39-.53-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.06 1.81 2.77 1.29 3.44.99.11-.76.41-1.29.75-1.58-2.62-.3-5.38-1.31-5.38-5.84 0-1.29.46-2.34 1.22-3.17-.12-.3-.53-1.5.12-3.12 0 0 .99-.32 3.25 1.21a11.3 11.3 0 0 1 5.92 0c2.26-1.53 3.25-1.21 3.25-1.21.65 1.62.24 2.82.12 3.12.76.83 1.22 1.88 1.22 3.17 0 4.54-2.76 5.53-5.39 5.83.42.37.8 1.09.8 2.2v3.23c0 .32.21.68.81.57A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" d="M2 1h20q1 0 1 1v20q0 1-1 1H2q-1 0-1-1V2q0-1 1-1M5 9v11h3V9Zm1.5-5.4a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 0 0-.01-3.6M10 9v11h3.3v-5.6c0-3 3.6-3.4 3.6 0V20h3.3v-6.4c0-5.5-4.6-5.6-6.9-3.2V9Z" fill-rule="evenodd"/></symbol>
+</svg>
+<div id="world" aria-hidden="true">
+  <div id="stage">
+    <img id="poster" fetchpriority="high" src="tour/0.webp" alt="">
+    <canvas id="camera"></canvas>
+    <div id="glow"></div>
+  </div>
+</div><div id="shade"></div>
+<header><a class="logo" href="#home" aria-label="Parth Sharma home"><svg viewBox="0 0 68 36"><path fill-rule="evenodd" fill="currentColor" d="M20 10l-3 6h7l3-6zM0 34 14 2h24l-10 22H15l-5 10zm29 0 4-9h18l2-4H34l8-19h26l-4 9H47l-1 3h19l-9 20z"/></svg></a>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<div class="social"><a href="https://github.com/ParthSharma-155" aria-label="GitHub"><svg><use href="#gh"/></svg></a><a href="https://www.linkedin.com/in/parth-sharma-69a039441/" aria-label="LinkedIn"><svg><use href="#in"/></svg></a></div></header>
+<main>
+<section id="home"><div><small>Software Engineering Student</small><h1>Parth <br>Sharma<span>.</span></h1>
+<p>I’m a first-year student at the University of Guelph. Scroll inside the build to explore my work.</p>
+<a class="primary" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10M6.5 5.5a9 9 0 1 0 11 0"/></svg>Start the tour</a>
+</div></section>
+<section id="about"><div><small>About me</small><h2>Inside <br>the CPU<span>.</span></h2><p>I’m Parth. I like figuring out how things work, from the parts in a gaming PC to the code behind a game. When I built tic-tac-toe in Python, that meant turning a click into a move and checking for a win.</p><aside>Beneath this round cooler, the CPU runs the instructions that check your move and update the board.</aside></div></section>
+<section id="skills"><div><small>My skills</small><h2>Working <br>memory<span>.</span></h2><p>I use Python and Tkinter to build games, C to learn how programs use memory, and HTML to put my work on the web.</p><aside>Those glowing sticks are RAM. They hold the data a program is using right now, like the moves in a game of tic-tac-toe.</aside></div></section>
+<section id="projects"><div><small>Featured project</small><h2>ClipForge <br>Desktop<span>.</span></h2><p>I built a Windows app that finds highlights in long videos, ranks them, adds captions and exports vertical MP4s. You choose the clip length and how many to keep.</p><aside>The GPU draws game frames. A dedicated encoder on the card can compress those frames into video.</aside><a class="primary" href="https://github.com/ParthSharma-155/clip-forge-desktop"><svg><use href="#gh"/></svg>View on GitHub</a></div></section>
+<section id="contact"><div><small>Contact / I/O</small><h2>Let’s <br>connect<span>.</span></h2><p>These ports connect the PC to the outside world. Here’s how to reach me about a project, an opportunity or your own build.</p><a class="mail" href="mailto:parth.155sharma@gmail.com">parth.155sharma@gmail.com</a><div class="links"><button>Copy email</button><a href="https://github.com/ParthSharma-155">GitHub</a><a href="https://www.linkedin.com/in/parth-sharma-69a039441/">LinkedIn</a></div></div></section>
 </main>
-
-<section class="view" id="v-projects" role="dialog" aria-modal="true" aria-label="Projects" inert>
-  <button class="back mono" data-close>← Back (Esc)</button>
-  <h2>Projects</h2>
-  <div class="card"><b>More to come</b><div class="build"></div></div>
-  <p class="mono" style="color:var(--mut)">In progress</p>
-</section>
-
-<section class="view" id="v-about" role="dialog" aria-modal="true" aria-label="About" inert>
-  <button class="back mono" data-close>← Back (Esc)</button>
-  <h2>About</h2>
-  <p class="lead">I'm a first-year Software Engineering student at the University of Guelph. I like solving problems and figuring out how things work. I've built Python and Tkinter games, and I'm into PC hardware and gaming.</p>
-  <div class="pills mono"><span class="tag">Learning: Python</span><span class="tag">Learning: C</span><span class="tag">Learning: HTML</span></div>
-  <div><button class="ff mono" id="ffb" type="button">Random fun fact</button><p class="fact" id="fact" aria-live="polite"></p></div>
-</section>
-
-<section class="view" id="v-contact" role="dialog" aria-modal="true" aria-label="Contact" inert>
-  <button class="back mono" data-close>← Back (Esc)</button>
-  <h2>Contact</h2>
-  <div><a class="mail" id="mail" href="mailto:parth.155sharma@gmail.com">parth.155sharma@gmail.com</a></div>
-  <div class="pills mono"><button class="ff" id="cp" type="button">Copy email</button><a class="ff" href="https://github.com/ParthSharma-155" target="_blank" rel="noopener">GitHub ↗</a><a class="ff" href="https://www.linkedin.com/in/parth-sharma-69a039441/" target="_blank" rel="noopener">LinkedIn ↗</a><span class="tag dis">Résumé: in the works</span></div>
-</section>
-
-<script>
-(()=>{
-const R=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-try{const t=localStorage.getItem('th');if(t)R.dataset.theme=t}catch(e){}
-const inv=()=>{const n=R.dataset.theme==='light'?'dark':'light';R.dataset.theme=n;try{localStorage.setItem('th',n)}catch(e){}};
-$('#inv').onclick=inv;
-const tm=$('#tm'),tick=()=>tm.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'America/Toronto'});tick();setInterval(tick,1000);
-const hero=$('#hero');let curV=null,from=null;
-$$('.view').forEach(v=>[...v.children].forEach((c,i)=>c.style.setProperty('--k',i)));
-const close=()=>{if(!curV)return;curV.classList.remove('open');curV.inert=true;hero.inert=false;curV=null;if(from)from.focus({preventScroll:true})};
-const open=(id,e)=>{const v=$('#v-'+id);if(!v||v===curV)return;if(curV){curV.classList.remove('open');curV.inert=true}
-from=document.activeElement;const x=e&&e.clientX?e.clientX:innerWidth/2,y=e&&e.clientY?e.clientY:innerHeight/2;
-v.style.setProperty('--cx',x+'px');v.style.setProperty('--cy',y+'px');v.classList.add('open');v.inert=false;hero.inert=true;curV=v;
-setTimeout(()=>v.querySelector('[data-close]').focus({preventScroll:true}),50)};
-$$('[data-open]').forEach(b=>b.addEventListener('click',e=>open(b.dataset.open,e)));
-$$('[data-close]').forEach(b=>b.addEventListener('click',close));
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
-if(e.key==='Escape')close();else if(e.key==='i')inv();else{const m={1:'projects',2:'about',3:'contact'}[e.key];if(m)open(m)}});
-const cp=$('#cp');cp.onclick=()=>{const t='parth.155sharma@gmail.com',d=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy email',1600)};try{navigator.clipboard.writeText(t).then(d,()=>cp.textContent=t)}catch(e){cp.textContent=t}};
-const F=["I've built games with Python and Tkinter.","I like learning how PC parts work and tuning performance.","Right now I'm learning Python, C and HTML.","I enjoy figuring out how things work, then fixing them.","Discrete structures is teaching me to think in proofs."];let fi=-1;
-$('#ffb').onclick=()=>{fi=(fi+1)%F.length;$('#fact').textContent=F[fi]};
-let k=0;$$('.ln').forEach(l=>{const s=l.dataset.t;l.textContent='';[...s].forEach(c=>{const e=document.createElement('span');e.className='nm';e.style.setProperty('--i',k++);e.textContent=c;l.appendChild(e)})});
-const cells=$$('.c'),st=$('#st'),sco=$('#sco'),L3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-let b,over,busy,wins=0,losses=0,games=0;
-const win=bd=>L3.find(l=>bd[l[0]]&&bd[l[0]]===bd[l[1]]&&bd[l[1]]===bd[l[2]]);
-const mark=(i,p)=>{b[i]=p;cells[i].innerHTML=p==='X'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="7"/></svg>';cells[i].setAttribute('aria-label',p)};
-const end=()=>{const w=win(b);if(w){over=true;w.forEach(i=>cells[i].classList.add('w'));const me=b[w[0]]==='X';me?wins++:losses++;st.textContent=me?'You win':'Site wins'}else if(!b.includes('')){over=true;st.textContent='Draw'}
-sco.textContent='You '+wins+' / Site '+losses;return over};
-const ai=()=>{const e=b.map((v,i)=>v?-1:i).filter(i=>i>=0),t=p=>e.find(i=>{const c=b.slice();c[i]=p;return win(c)});
-const m=Math.random()<.18?e[Math.random()*e.length|0]:(t('O')??t('X')??(b[4]?undefined:4)??[0,2,6,8].find(i=>!b[i])??e[0]);
-mark(m,'O');end();if(!over)st.textContent='Your move';busy=false};
-const newGame=()=>{b=Array(9).fill('');over=false;busy=false;cells.forEach(c=>{c.innerHTML='';c.className='c';c.setAttribute('aria-label','empty')});st.textContent='Your move';
-if(++games%2===0){busy=true;st.textContent='Site moves';setTimeout(ai,500)}};
-cells.forEach((c,i)=>c.onclick=()=>{if(over||busy||b[i])return;mark(i,'X');if(end())return;busy=true;st.textContent='Site moves';setTimeout(ai,420)});
-$('#nw').onclick=newGame;newGame();
-if(red)return;
-R.classList.add('js');
-const L=$$('.nm'),cw=L.map(()=>300),cur=$('#cur');
-let mx=-1e4,my=-1e4,seen=false,cx=0,cy=0,lt=0;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!seen){seen=true;cx=mx;cy=my}
-if(fine){cur.style.opacity=1;R.classList.add('nocur');cur.classList.toggle('big',!!e.target.closest('a,button,.nm'))}});
-R.addEventListener('mouseleave',()=>{cur.style.opacity=0;mx=my=-1e4;seen=false});
-(function loop(t){
-if(!curV){hero.style.setProperty('--mx',(seen?mx:innerWidth/2)+'px');hero.style.setProperty('--my',(seen?my:innerHeight*.4)+'px');
-L.forEach((e,i)=>{const r=e.getBoundingClientRect(),d=Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2));
-const w=seen?200+600*Math.pow(Math.max(0,1-d/300),1.5):340+240*Math.sin(t/800+i*.7);
-cw[i]+=(w-cw[i])*.14;e.style.fontVariationSettings='"wght" '+cw[i].toFixed(0)+',"wdth" 75'});
-}
-cx+=(mx-cx)*.28;cy+=(my-cy)*.28;cur.style.transform='translate('+cx+'px,'+cy+'px)';
-requestAnimationFrame(loop)})(0);
-const mail=$('#mail'),vc=$('#v-contact');
-vc.addEventListener('pointermove',e=>{const r=mail.getBoundingClientRect();mail.style.translate=(e.clientX-r.left-r.width/2)*.05+'px '+(e.clientY-r.top-r.height/2)*.12+'px'});
-vc.addEventListener('pointerleave',()=>mail.style.translate='');
-})();
-</script>
-</body>
-</html>
+<footer><a id="scroll" href="#about"><i></i><b>Scroll to explore</b></a><div id="rail"></div><button id="light" aria-label="Change PC lighting"><em></em><b>RGB</b></button></footer>
+<script src="ui.js"></script><script src="scene.js"></script>
+</body></html>
